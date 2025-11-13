@@ -1,0 +1,374 @@
+/* ==========================
+   userprofile.css - Dashboard Style
+========================== */
+
+/* Root Colors */
+:root {
+    --color-dark-bg: #1a1a1a;
+    --color-dark-sidebar: #222;
+    --color-light-bg: #f5f5f5;
+    --color-card-bg: #fff;
+    --color-accent: #6f5f90;
+    --color-text-light: #aaa;
+    --color-text-dark: #333;
+    --color-active: #40384a;
+    --color-border: #e0e0e0;
+}
+
+/* ----------------------
+   Global Styles
+---------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-light-bg);
+    color: var(--color-text-dark);
+    overflow: hidden;
+}
+
+/* ----------------------
+   Sidebar
+---------------------- */
+.sidebar {
+    width: 250px;
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100%;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.2);
+}
+
+.dashboard-header {
+    padding: 0 20px 30px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.user-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0 30px;
+    border-bottom: 1px solid var(--color-dark-sidebar);
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #333;
+    border: 2px solid #fff;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.avatar-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+    text-align: center;
+}
+
+.user-email {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+/* Navigation */
+.nav-links-container { flex-grow: 1; }
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.nav-link:hover {
+    background-color: var(--color-dark-sidebar);
+    color: #fff;
+}
+
+.nav-link.active {
+    background-color: var(--color-active);
+    color: #fff;
+}
+
+/* Logout */
+.logout-section {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--color-dark-sidebar);
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.logout-link i { margin-right: 10px; }
+.logout-link:hover { color: var(--color-accent); }
+
+.bottom-logo {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background-color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* ----------------------
+   Main Content
+---------------------- */
+.main-content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* Grid layout for profile and forms */
+.profile-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1.5fr 1fr;
+}
+
+/* ----------------------
+   Info Card
+---------------------- */
+.info-card {
+    background-color: var(--color-card-bg);
+    border-radius: 15px;
+    padding: 25px 20px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+.profile-picture-section img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-accent);
+    margin-bottom: 15px;
+}
+
+.user-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+    color: var(--color-text-dark);
+}
+
+.user-info p {
+    font-size: 0.95rem;
+    margin: 4px 0;
+    color: #555;
+}
+
+/* Upgrade Membership Button */
+.upgrade-btn-container {
+    margin-top: 15px;
+}
+
+.btn-upgrade {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--color-accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-upgrade:hover {
+    background-color: #574471;
+    transform: translateY(-2px);
+}
+
+/* Change Picture Button */
+.btn-change-pic {
+    margin-top: 10px;
+    padding: 7px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #f0f0f0;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-change-pic:hover {
+    background: #ddd;
+}
+
+/* Upload message styling */
+.upload-message {
+    font-size: 0.85rem;
+    color: green;
+    margin-top: 5px;
+}
+
+/* ----------------------
+   Profile Forms
+---------------------- */
+.forms-section { display: flex; flex-direction: column; gap: 20px; }
+
+.form-group h4 {
+    font-size: 15px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
+
+.input-row { margin-bottom: 12px; }
+
+.input-row label {
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: 500;
+    display: block;
+}
+
+.input-row input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: #f9f9f9;
+}
+
+.input-row input:focus {
+    border-color: var(--color-accent);
+    outline: none;
+}
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-save, .btn-change {
+    background-color: var(--color-dark-bg);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-save:hover, .btn-change:hover {
+    background-color: var(--color-accent);
+}
+
+.btn-cancel, .btn-clear {
+    background-color: #fff;
+    color: var(--color-dark-bg);
+    border: 1px solid var(--color-dark-bg);
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.btn-cancel:hover, .btn-clear:hover {
+    background-color: var(--color-light-bg);
+}
+
+/* ----------------------
+   Message Box
+---------------------- */
+#messageBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+#messageBox.error { background-color: #f44336; }
+#messageBox.show { opacity: 1; transform: translateY(0); }
+
+/* ----------------------
+   Responsive Design
+---------------------- */
+@media (max-width: 1024px) {
+    .sidebar { width: 70px; }
+    .main-content { margin-left: 70px; padding: 20px; }
+    .dashboard-header, .user-name, .user-email, .nav-link span { display: none; }
+}
+
+@media (max-width: 768px) {
+    .profile-grid { grid-template-columns: 1fr; gap: 15px; }
+    .main-content { padding: 15px; }
+}

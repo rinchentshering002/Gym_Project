@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Gym - Achieve Your Best</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'gym/css/style.css' %}">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'gym/images/logo.png' %}" alt="Campus Gym Logo" class="logo">
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'index' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+            <a href="{% url 'why_join_us' %}" class="{% if request.path == '/whyjoinus/' %}active{% endif %}">Why Join Us?</a>
+            <a href="{% url 'plan' %}" class="{% if request.path == '/plan/' %}active{% endif %}">Plan</a>
+        </div>
+        <div class="nav-right">
+            <a href="{% url 'signup' %}" class="auth-link {% if request.path == '/signup/' %}active{% endif %}">Sign-up</a>
+            <a href="{% url 'login' %}" class="auth-link {% if request.path == '/login/' %}active{% endif %}">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="quote-container">
+                <h1 class="quote">“A strong body starts with <br>a strong mind”</h1>
+            </div>
+            <a href="{% url 'signup' %}" class="cta-button" id="joinNowBtn">JOIN NOW</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Example Section: About Why Join Us -->
+        <section class="why-join-us">
+            <h2>Why Join Campus Gym?</h2>
+            <p>Our gym provides state-of-the-art equipment, professional guidance, and a motivating environment for students who want to achieve their fitness goals.</p>
+        </section>
+
+        <!-- Example Section: Plans -->
+        <section class="plans">
+            <h2>Our Plans</h2>
+            <ul>
+                <li>Weekly Plan</li>
+                <li>Monthly Plan</li>
+                <li>Quarterly Plan</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-item about-us">
+                <h3>About</h3>
+                <p>Campus Gym for students of Samtse College provides proper training and conditioning for members who want to improve and transform their body.</p>
+            </div>
+            <div class="footer-item contact-us">
+                <h3>Contact Us</h3>
+                <p>+975-77716553</p>
+                <p>+975-17686789</p>
+                <p>scagym101@gmail.com</p>
+            </div>
+            <div class="footer-item quick-links">
+                <h3>Plans</h3>
+                <ul>
+                    <li><a href="{% url 'plan' %}">Weekly</a></li>
+                    <li><a href="{% url 'plan' %}">Monthly</a></li>
+                    <li><a href="{% url 'plan' %}">Quarterly</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="{% static 'gym/js/script.js' %}"></script>
+</body>
+</html>

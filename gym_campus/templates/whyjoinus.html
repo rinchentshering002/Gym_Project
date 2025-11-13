@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Join Us? | Campus Gym</title>
+    <link rel="stylesheet" href="{% static 'gym/css/whyjoinus.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{% url 'index' %}">
+            <img src="{% static 'gym/images/logo.png' %}" alt="Campus Gym Logo" class="logo">
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'why_join_us' %}" class="active">Why Join Us?</a>
+            <a href="{% url 'plan' %}">Plan</a>
+        </div>
+        <div class="nav-right">
+            <a href="{% url 'signup' %}" class="auth-link">Sign-up</a>
+            <a href="{% url 'login' %}" class="auth-link">Login</a>
+        </div>
+    </nav>
+
+    <!-- Why Join Us Section -->
+    <section class="why-join-us-section">
+        <div class="container">
+            <h1 class="page-title">Why Choose <span class="highlight">Campus Gym</span>?</h1>
+            <p class="subtitle">We provide a comprehensive fitness environment tailored for student success and transformation.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h2>24/7 Chat Support</h2>
+                    <p>Get instant answers to your workout and diet questions anytime, day or night. We're here when you need us.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+                    <h2>1 on 1 Coaching</h2>
+                    <p>Personalized training sessions with certified experts to ensure proper form, motivation, and goal achievement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h2>Nutrition Plan Guide</h2>
+                    <p>Access customized meal plans and dietary advice to fuel your body effectively and maximize your results.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h2>Quality Equipment</h2>
+                    <p>Train with the best. Our facilities feature modern, high-quality equipment for all your strength and cardio needs.</p>
+                </div>
+            </div>
+            
+            <div class="cta-banner">
+                <p>Ready to start your transformation journey?</p>
+                <a href="{% url 'plan' %}" class="cta-button">View Membership Plans</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-item about-us">
+                <h3>About</h3>
+                <p>Campus gym for students of Samtse college provides proper training and conditioning for members who want to improve and transform their body.</p>
+            </div>
+            <div class="footer-item contact-us">
+                <h3>Contact Us</h3>
+                <p>+975- 77716553</p>
+                <p>+975- 17686789</p>
+                <p>scagym101@gmail.com</p>
+            </div>
+            <div class="footer-item quick-links">
+                <h3>Plan</h3>
+                <ul>
+                    <li><a href="#">Monthly</a></li>
+                    <li><a href="#">Quarterly</a></li>
+                    <li><a href="#">Annual</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'gym/js/whyjoinus.js' %}"></script>
+</body>
+</html>

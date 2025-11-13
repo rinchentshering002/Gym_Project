@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center">
+
+    <!-- Main Login Card -->
+    <div class="login-card relative bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-md">
+        <h1 class="text-4xl font-bold mb-6 text-white text-center">Sign In</h1>
+
+        <!-- Display error messages -->
+        {% if form.errors %}
+        <div class="bg-red-600 text-white p-3 mb-4 rounded">
+            <ul class="list-disc list-inside">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST" action="{% url 'login' %}" class="space-y-6">
+            {% csrf_token %}
+            
+            <!-- Username / Email -->
+            <div>
+                <label for="id_username" class="block text-sm font-medium text-white mb-1">Email<span class="text-red-500">*</span></label>
+                <input type="text" name="username" id="id_username" class="custom-input w-full px-4 py-2 rounded bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your email" required>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="id_password" class="block text-sm font-medium text-white mb-1">Password<span class="text-red-500">*</span></label>
+                <input type="password" name="password" id="id_password" class="custom-input w-full px-4 py-2 rounded bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Enter your password" required>
+            </div>
+
+            <!-- Remember Me & Forgot Password -->
+            <div class="flex justify-between items-center text-sm text-gray-300">
+                <label class="flex items-center space-x-2">
+                    <input type="checkbox" name="remember_me" class="h-4 w-4 rounded text-purple-600 focus:ring-purple-500 bg-gray-700 border-gray-500">
+                    <span>Remember me</span>
+                </label>
+                <a href="{% url 'password_reset' %}" class="text-purple-400 hover:underline">Forgot Password?</a>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-lg transition duration-300">
+                Login
+            </button>
+        </form>
+
+        <!-- Sign Up Link -->
+        <p class="text-gray-300 mt-6 text-center text-sm">
+            Don't have an account? <a href="{% url 'signup' %}" class="text-purple-400 hover:underline">Sign Up</a>
+        </p>
+    </div>
+
+</body>
+</html>

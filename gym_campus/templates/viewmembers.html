@@ -1,0 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Members</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'gym/css/viewmembers.css' %}">
+</head>
+<body>
+
+<div id="messageBox"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="dashboard-header">User Dashboard</div>
+
+    <div class="user-profile">
+        <div class="avatar">
+            <div class="avatar-inner"><i class="fas fa-user"></i></div>
+        </div>
+        <div class="user-name">{{ request.user.get_full_name }}</div>
+        <div class="user-email">{{ request.user.email }}</div>
+    </div>
+
+    <div class="nav-links-container">
+        <a class="nav-link" href="{% url 'user_dashboard' %}"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="{% url 'user_profile' %}"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+        <a class="nav-link" href="{% url 'view_plan' %}"><i class="fas fa-clipboard-list"></i><span>Plan</span></a>
+        <a class="nav-link" href="{% url 'view_payment' %}"><i class="fas fa-credit-card"></i><span>View Payment</span></a>
+        <a class="nav-link" href="{% url 'inventory' %}"><i class="fas fa-box-open"></i><span>Inventory</span></a>
+        <a class="nav-link active" href="{% url 'view_members' %}"><i class="fas fa-users"></i><span>View Members</span></a>
+    </div>
+
+    <div class="logout-section">
+        <a class="logout-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        <div class="bottom-logo">CG</div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+    <h1 class="page-header">Active Members</h1>
+    <div class="members-container">
+        <div class="member-list-card">
+            <div class="card-title">Gym Members</div>
+
+            <div class="list-controls">
+                <div class="show-entries">
+                    <label for="show-entries">Show Entries</label>
+                    <select id="show-entries">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search members...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Name</th>
+                            <th style="width: 20%;">Member ID</th>
+                            <th style="width: 20%;">Date Enrolled</th>
+                            <th style="width: 20%;">Date Expiration</th>
+                            <th style="width: 15%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-table-body">
+                        {% for member in members %}
+                            <tr>
+                                <td>{{ member.name }}</td>
+                                <td>{{ member.member_id }}</td>
+                                <td>{{ member.date_enrolled }}</td>
+                                <td>{{ member.date_expiration }}</td>
+                                <td>
+                                    {% if request.user.is_staff %}
+                                        <a href="{% url 'edit_member' member.id %}" class="btn-edit"><i class="fas fa-edit"></i></a>
+                                        <a href="{% url 'delete_member' member.id %}" class="btn-delete"><i class="fas fa-trash-alt"></i></a>
+                                    {% else %}
+                                        <span class="text-muted">View Only</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" style="text-align: center;">No members found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="table-footer">
+                {% if members.has_previous %}
+                    <a href="?page={{ members.previous_page_number }}" class="btn-page">Previous</a>
+                {% else %}
+                    <button class="btn-page" disabled>Previous</button>
+                {% endif %}
+
+                {% if members.has_next %}
+                    <a href="?page={{ members.next_page_number }}" class="btn-page">Next</a>
+                {% else %}
+                    <button class="btn-page" disabled>Next</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script type="module" src="{% static 'gym/js/viewmembers.js' %}"></script>
+<script>
+    // Pass is_admin to JS
+    const isAdmin = {{ request.user.is_staff|yesno:"true,false" }};
+</script>
+</body>
+</html>

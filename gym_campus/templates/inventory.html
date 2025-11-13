@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipment Inventory</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'gym/css/inventory.css' %}">
+</head>
+<body>
+
+<div id="messageBox"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="dashboard-header">User Dashboard</div>
+    <div class="user-profile">
+        <div class="avatar"><div class="avatar-inner"><i class="fas fa-user"></i></div></div>
+        <div class="user-name">{{ request.user.get_full_name|default:"User Name" }}</div>
+        <div class="user-email">{{ request.user.email|default:"user@example.com" }}</div>
+    </div>
+    <div class="nav-links-container">
+        <a class="nav-link" href="{% url 'user_dashboard' %}"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="{% url 'user_profile' %}"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+        <a class="nav-link" href="{% url 'view_plan' %}"><i class="fas fa-clipboard-list"></i><span>Plan</span></a>
+        <a class="nav-link" href="{% url 'view_payment' %}"><i class="fas fa-credit-card"></i><span>View Payment</span></a>
+        <a class="nav-link active" href="{% url 'inventory' %}"><i class="fas fa-box-open"></i><span>Inventory</span></a>
+        <a class="nav-link" href="{% url 'view_members' %}"><i class="fas fa-users"></i><span>View Members</span></a>
+    </div>
+    <div class="logout-section">
+        <a class="logout-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+        <div class="bottom-logo">CG</div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-content">
+    <h1 class="page-header">Equipment</h1>
+    <div class="inventory-container">
+        <div class="section-title">View Equipment</div>
+
+        <div class="equipment-list-card">
+            <div class="list-controls">
+                <div class="show-entries">
+                    <label for="show-entries">Show Entries</label>
+                    <select id="show-entries" disabled>
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <label for="search-input">Search</label>
+                    <input type="text" id="search-input" placeholder="Search equipment..." readonly>
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="equipment-table">
+                    <thead>
+                        <tr>
+                            <th style="width:40%;">Equipment Name <i class="fas fa-sort sort-icon"></i></th>
+                            <th style="width:20%;">Total No. <i class="fas fa-sort sort-icon"></i></th>
+                            <th style="width:20%;">Status <i class="fas fa-sort sort-icon"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipment-table-body">
+                        {% for eq in equipment_list %}
+                        <tr>
+                            <td>{{ eq.name }}</td>
+                            <td>{{ eq.total_number }}</td>
+                            <td>{{ eq.status }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" style="text-align:center;">No equipment available.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Equipment button removed for read-only view -->
+    </div>
+</div>
+<script type="module" src="{% static 'gym/js/inventory.js' %}"></script>
+</body>
+</html>

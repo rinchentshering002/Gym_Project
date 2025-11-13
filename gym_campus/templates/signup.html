@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Sign-up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+<body class="bg-gray-100 font-[Poppins]">
+
+    <!-- Top Left Title -->
+    <div class="absolute top-0 left-0 p-4 font-semibold text-gray-700">Sign-up</div>
+
+    <!-- Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+
+        <!-- Signup Form -->
+        <div class="flex items-center justify-center p-8 lg:p-16">
+            <div class="w-full max-w-md bg-white rounded-3xl shadow-xl p-10">
+                <h1 class="text-4xl font-bold mb-8 text-gray-800 text-center">Create Account</h1>
+
+                <!-- Messages -->
+                {% if messages %}
+                <div class="mb-4 text-sm">
+                    {% for message in messages %}
+                        <p class="{% if message.tags == 'success' %}text-green-600{% else %}text-red-500{% endif %}">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Signup Form -->
+                <form method="POST" class="space-y-5">
+                    {% csrf_token %}
+
+                    <!-- Form Fields -->
+                    {% for field in form %}
+                    <div class="relative">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <p class="text-red-500 text-xs mt-1">{{ field.errors|striptags }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+
+                    <!-- Terms Checkbox -->
+                    <div class="flex items-center pt-2">
+                        <input id="terms" type="checkbox" class="h-4 w-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500" required>
+                        <label for="terms" class="ml-2 block text-xs text-gray-500">Accept all the Terms and Conditions</label>
+                    </div>
+
+                    <!-- Register Button -->
+                    <button type="submit" class="w-full mt-4 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 transition-all duration-300 shadow-md">
+                        Register
+                    </button>
+                </form>
+
+                <!-- Login Link -->
+                <p class="text-gray-500 mt-6 text-center text-sm">
+                    Already have an account? 
+                    <a href="{% url 'login' %}" class="text-purple-600 hover:underline font-medium">Login</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side Image -->
+        <div class="hidden lg:block bg-cover bg-center rounded-l-3xl" 
+             style="background-image: url('{% static 'gym/images/image.png' %}');">
+        </div>
+    </div>
+
+</body>
+</html>

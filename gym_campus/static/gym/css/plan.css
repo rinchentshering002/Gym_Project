@@ -1,0 +1,407 @@
+/* =========================
+   General Reset & Root Variables
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --color-primary: #D00000; /* Red highlights */
+    --color-dark: #1a1a1a;
+    --color-text-light: #f4f4f4;
+    --color-text-dark: #333;
+    --color-nav-bg: #fff;
+    --color-social-bg: #000;
+    --color-card-bg: rgba(51, 51, 51, 0.7); /* plan card bg */
+    --color-description-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================
+   Base Styles
+========================= */
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+/* =========================
+   Top Bar & Social Icons
+========================= */
+.top-bar {
+    background-color: var(--color-social-bg);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center; /* vertical alignment */
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+}
+
+.social-icons a {
+    color: var(--color-text-light);
+    margin-left: 20px;
+    font-size: 18px;
+    display: flex;
+    align-items: center; /* vertical alignment */
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--color-primary);
+    transform: translateY(-2px); /* subtle hover lift */
+}
+
+/* =========================
+   Navbar
+========================= */
+.navbar {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--color-nav-bg);
+}
+
+.logo {
+    width: 80px;       /* or any size you prefer */
+    height: 80px;      /* make it same as width for a perfect circle */
+    border-radius: 50%; /* this makes it circular */
+    object-fit: cover;  /* ensures the image covers the circle without distortion */
+    margin-right: 40px;
+    border: 2px solid #000; /* optional: adds a border */
+}
+
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    margin: 0;
+}
+
+.nav-links a {
+    color: var(--color-text-dark);
+    font-weight: 600;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--color-primary); }
+
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.auth-link {
+    color: #fff;
+    background-color: var(--color-primary);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.auth-link:hover { background-color: #a30000; transform: translateY(-2px); }
+
+/* =========================
+   Hero Section
+========================= */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    width: 100%;
+    overflow: hidden;
+    background: url('../images/image.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: var(--color-text-light);
+    max-width: 800px;
+    padding-left: 5%;
+    padding-top: 100px;
+}
+
+.quote-container {
+    background-color: rgba(51,51,51,0.3);
+    display: inline-block;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+    color: var(--color-text-light);
+    text-align: left;
+}
+
+.quote {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover { background-color: #a30000; }
+
+/* =========================
+   Why Join Us Section
+========================= */
+.why-join-us-section {
+    padding: 60px 0 80px 0;
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+.page-title { font-size: 42px; font-weight: 800; color: var(--color-dark); margin-bottom: 10px; }
+.highlight { color: var(--color-primary); }
+.subtitle { font-size: 18px; color: var(--color-text-dark); margin-bottom: 40px; font-weight: 500; }
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.feature-card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    border-top: 5px solid var(--color-primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.feature-icon { font-size: 40px; color: var(--color-primary); margin-bottom: 15px; }
+.feature-card h2 { font-size: 22px; font-weight: 700; color: var(--color-text-dark); margin-bottom: 10px; }
+.feature-card p { font-size: 16px; color: #555; line-height: 1.5; }
+
+.cta-banner {
+    background-color: var(--color-dark);
+    color: var(--color-text-light);
+    padding: 40px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cta-banner p { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
+.cta-banner .cta-button { padding: 12px 30px; font-size: 16px; }
+
+/* =========================
+   Plan Section
+========================= */
+.plan-section {
+    position: relative;
+    min-height: 80vh;
+    padding: 60px 0 80px 0;
+    background: url('../images/image.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-margin-top: 80px;
+}
+
+.plan-section-overlay {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.plan-content-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 5%;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.plan-descriptions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px;
+    margin-top: 150px;
+    pointer-events: none;
+    position: relative;
+    z-index: 20;
+}
+
+.description-box {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.4s, transform 0.4s;
+    background-color: var(--color-description-bg);
+    color: var(--color-text-dark);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: left;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Show description on hover */
+.plan-card:hover ~ .plan-descriptions .description-box {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Highlight specific plan description */
+.plan-card.weekly:hover ~ .plan-descriptions .weekly-desc,
+.plan-card.monthly:hover ~ .plan-descriptions .monthly-desc,
+.plan-card.yearly:hover ~ .plan-descriptions .yearly-desc {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.plan-grid-container { flex-grow: 1; text-align: center; }
+
+.plan-title {
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--color-text-light);
+    margin-bottom: 50px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.plan-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.plan-card {
+    background-color: var(--color-card-bg);
+    color: var(--color-text-light);
+    width: 200px;
+    height: 250px;
+    padding: 30px 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.plan-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background-color: rgba(51,51,51,0.9);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.plan-icon { font-size: 50px; color: var(--color-primary); margin-bottom: 10px; }
+.plan-period { font-size: 30px; font-weight: 900; margin-bottom: 5px; }
+.plan-rate { font-size: 16px; font-weight: 500; opacity: 0.8; }
+
+/* Join Membership Button */
+.join-callout {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.join-callout:hover {
+    background-color: #a30000;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   Footer Alignment
+========================= */
+.main-footer {
+    background-color: var(--color-dark);
+    color: var(--color-text-light);
+    padding: 40px 5%;
+    font-size: 14px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.footer-item h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; color: var(--color-primary); }
+.contact-us p { line-height: 1.6; }
+.quick-links ul { text-align: left; }
+.quick-links li { margin-bottom: 5px; }
+.quick-links a:hover { color: var(--color-primary); }
+
+/* =========================
+   Media Queries
+========================= */
+@media (max-width: 1024px) {
+    .plan-content-wrapper { flex-direction: column; align-items: center; gap: 30px; }
+    .plan-descriptions { order: 2; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .description-box { opacity:1; transform:none; height:auto; width:90%; margin:10px auto; }
+    .plan-grid { flex-direction: column; align-items: center; }
+    .plan-card { width: 90%; height: 180px; }
+    .plan-title { font-size: 36px; }
+    .join-callout { font-size: 28px; }
+}
+
+@media (max-width: 600px) {
+    .navbar { flex-wrap: wrap; justify-content: center; }
+    .nav-links, .nav-right { order: 3; width: 100%; justify-content: center; margin: 10px 0; gap: 15px; flex-direction: row; }
+    .hero-content { padding-left: 20px; }
+    .quote { font-size: 36px; }
+    .footer-content { flex-direction: column; text-align: center; }
+    .plan-descriptions { flex-direction: column; }
+    .description-box { width: 100%; }
+}
